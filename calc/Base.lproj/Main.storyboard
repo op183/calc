@@ -1,7 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="13122.16" systemVersion="17A277" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="BYZ-38-t0r">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="13196" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="BYZ-38-t0r">
+    <device id="retina4_7" orientation="portrait">
+        <adaptation id="fullscreen"/>
+    </device>
     <dependencies>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="13104.12"/>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="13173"/>
+        <capability name="Aspect ratio constraints" minToolsVersion="5.1"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
@@ -9,16 +14,403 @@
         <!--View Controller-->
         <scene sceneID="tne-QT-ifu">
             <objects>
-                <viewController id="BYZ-38-t0r" customClass="ViewController" customModuleProvider="target" sceneMemberID="viewController">
-                    <view key="view" contentMode="scaleToFill" insetsLayoutMarginsFromSafeArea="YES" id="8bC-Xf-vdC">
+                <viewController id="BYZ-38-t0r" customClass="ViewController" customModule="calc" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="8bC-Xf-vdC">
                         <rect key="frame" x="0.0" y="0.0" width="375" height="667"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
-                        <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                        <subviews>
+                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" translatesAutoresizingMaskIntoConstraints="NO" id="kWx-Re-7Ir">
+                                <rect key="frame" x="10" y="28" width="355" height="123.5"/>
+                                <subviews>
+                                    <stackView opaque="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Hm8-hD-S6V">
+                                        <rect key="frame" x="0.0" y="0.0" width="355" height="62"/>
+                                        <subviews>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="φ:" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" minimumScaleFactor="0.5" highlighted="YES" adjustsFontForContentSizeCategory="YES" translatesAutoresizingMaskIntoConstraints="NO" id="X7J-Om-qab">
+                                                <rect key="frame" x="0.0" y="0.0" width="25" height="62"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="width" relation="greaterThanOrEqual" constant="25" id="8gI-oF-yIc"/>
+                                                </constraints>
+                                                <fontDescription key="fontDescription" style="UICTFontTextStyleBody"/>
+                                                <nil key="textColor"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" minimumScaleFactor="0.5" adjustsFontForContentSizeCategory="YES" translatesAutoresizingMaskIntoConstraints="NO" id="W3m-A1-S4d">
+                                                <rect key="frame" x="25" y="0.0" width="153" height="62"/>
+                                                <fontDescription key="fontDescription" style="UICTFontTextStyleBody"/>
+                                                <nil key="textColor"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="λ: " textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" minimumScaleFactor="0.5" adjustsFontForContentSizeCategory="YES" translatesAutoresizingMaskIntoConstraints="NO" id="Ppd-2d-drj">
+                                                <rect key="frame" x="178" y="0.0" width="24.5" height="62"/>
+                                                <fontDescription key="fontDescription" style="UICTFontTextStyleBody"/>
+                                                <nil key="textColor"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" horizontalCompressionResistancePriority="749" text="" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" minimumScaleFactor="0.5" adjustsFontForContentSizeCategory="YES" translatesAutoresizingMaskIntoConstraints="NO" id="o13-lD-e63">
+                                                <rect key="frame" x="202.5" y="0.0" width="152.5" height="62"/>
+                                                <fontDescription key="fontDescription" style="UICTFontTextStyleBody"/>
+                                                <nil key="textColor"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                        </subviews>
+                                        <constraints>
+                                            <constraint firstItem="Ppd-2d-drj" firstAttribute="height" secondItem="X7J-Om-qab" secondAttribute="height" id="DZY-Ta-lbq"/>
+                                            <constraint firstItem="W3m-A1-S4d" firstAttribute="height" secondItem="X7J-Om-qab" secondAttribute="height" id="Xv5-X4-RnC"/>
+                                            <constraint firstItem="W3m-A1-S4d" firstAttribute="leading" secondItem="X7J-Om-qab" secondAttribute="trailing" id="apU-74-Ruk"/>
+                                            <constraint firstItem="X7J-Om-qab" firstAttribute="leading" secondItem="Hm8-hD-S6V" secondAttribute="leading" id="bTp-nn-plY"/>
+                                            <constraint firstAttribute="trailing" secondItem="o13-lD-e63" secondAttribute="trailing" id="eyr-vV-yY8"/>
+                                            <constraint firstItem="o13-lD-e63" firstAttribute="height" secondItem="X7J-Om-qab" secondAttribute="height" id="g1E-ag-xeN"/>
+                                            <constraint firstItem="Ppd-2d-drj" firstAttribute="leading" secondItem="W3m-A1-S4d" secondAttribute="trailing" id="joN-ak-b7b"/>
+                                            <constraint firstItem="Ppd-2d-drj" firstAttribute="width" secondItem="X7J-Om-qab" secondAttribute="width" id="jzU-QH-950"/>
+                                            <constraint firstItem="o13-lD-e63" firstAttribute="leading" secondItem="Ppd-2d-drj" secondAttribute="trailing" id="trk-NQ-ma6"/>
+                                        </constraints>
+                                    </stackView>
+                                    <stackView opaque="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="h9B-Jn-tu4">
+                                        <rect key="frame" x="0.0" y="62" width="355" height="61.5"/>
+                                        <subviews>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="α: " textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" minimumScaleFactor="0.5" adjustsFontForContentSizeCategory="YES" translatesAutoresizingMaskIntoConstraints="NO" id="Lte-2g-xUf">
+                                                <rect key="frame" x="0.0" y="0.0" width="25" height="61.5"/>
+                                                <fontDescription key="fontDescription" style="UICTFontTextStyleBody"/>
+                                                <nil key="textColor"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" minimumScaleFactor="0.5" adjustsFontForContentSizeCategory="YES" translatesAutoresizingMaskIntoConstraints="NO" id="JBy-XD-dRG">
+                                                <rect key="frame" x="25" y="0.0" width="153" height="61.5"/>
+                                                <fontDescription key="fontDescription" style="UICTFontTextStyleBody"/>
+                                                <nil key="textColor"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="s: " textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" minimumScaleFactor="0.5" adjustsFontForContentSizeCategory="YES" translatesAutoresizingMaskIntoConstraints="NO" id="bOt-qY-vK9">
+                                                <rect key="frame" x="178" y="0.0" width="24.5" height="61.5"/>
+                                                <fontDescription key="fontDescription" style="UICTFontTextStyleBody"/>
+                                                <nil key="textColor"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" verticalHuggingPriority="251" text="" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" minimumScaleFactor="0.5" adjustsFontForContentSizeCategory="YES" translatesAutoresizingMaskIntoConstraints="NO" id="9fd-kO-Cn5">
+                                                <rect key="frame" x="202.5" y="0.0" width="152.5" height="61.5"/>
+                                                <fontDescription key="fontDescription" style="UICTFontTextStyleBody"/>
+                                                <nil key="textColor"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                        </subviews>
+                                        <constraints>
+                                            <constraint firstItem="bOt-qY-vK9" firstAttribute="height" secondItem="Lte-2g-xUf" secondAttribute="height" id="9fh-jl-bX9"/>
+                                            <constraint firstItem="Lte-2g-xUf" firstAttribute="leading" secondItem="nrP-Uv-tMz" secondAttribute="leading" id="EC7-eD-bih"/>
+                                            <constraint firstItem="JBy-XD-dRG" firstAttribute="height" secondItem="Lte-2g-xUf" secondAttribute="height" id="GZF-Xc-KAc"/>
+                                            <constraint firstItem="9fd-kO-Cn5" firstAttribute="height" secondItem="Lte-2g-xUf" secondAttribute="height" id="Smb-1z-jD4"/>
+                                            <constraint firstItem="9fd-kO-Cn5" firstAttribute="width" secondItem="JBy-XD-dRG" secondAttribute="width" id="hFJ-S3-4IQ"/>
+                                        </constraints>
+                                        <viewLayoutGuide key="safeArea" id="nrP-Uv-tMz"/>
+                                    </stackView>
+                                </subviews>
+                                <constraints>
+                                    <constraint firstItem="h9B-Jn-tu4" firstAttribute="height" secondItem="Hm8-hD-S6V" secondAttribute="height" id="7LA-J4-Loy"/>
+                                    <constraint firstItem="bOt-qY-vK9" firstAttribute="width" secondItem="Ppd-2d-drj" secondAttribute="width" id="TVI-uN-Hkb"/>
+                                    <constraint firstItem="Lte-2g-xUf" firstAttribute="width" secondItem="X7J-Om-qab" secondAttribute="width" id="cEK-We-112"/>
+                                    <constraint firstItem="JBy-XD-dRG" firstAttribute="width" secondItem="W3m-A1-S4d" secondAttribute="width" id="mx0-pZ-lAw"/>
+                                    <constraint firstItem="9fd-kO-Cn5" firstAttribute="width" secondItem="o13-lD-e63" secondAttribute="width" id="wqo-Mr-mcM"/>
+                                </constraints>
+                            </stackView>
+                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" translatesAutoresizingMaskIntoConstraints="NO" id="6cO-h8-LDm">
+                                <rect key="frame" x="10" y="159.5" width="355" height="123.5"/>
+                                <subviews>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" text="123456" textAlignment="right" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" minimumScaleFactor="0.5" translatesAutoresizingMaskIntoConstraints="NO" id="C3Y-YA-pH7">
+                                        <rect key="frame" x="0.0" y="0.0" width="355" height="62"/>
+                                        <color key="backgroundColor" cocoaTouchSystemColor="groupTableViewBackgroundColor"/>
+                                        <fontDescription key="fontDescription" type="system" pointSize="34"/>
+                                        <nil key="textColor"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="7890" textAlignment="right" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" minimumScaleFactor="0.5" translatesAutoresizingMaskIntoConstraints="NO" id="qXO-4v-uAm">
+                                        <rect key="frame" x="0.0" y="62" width="355" height="61.5"/>
+                                        <color key="backgroundColor" cocoaTouchSystemColor="groupTableViewBackgroundColor"/>
+                                        <fontDescription key="fontDescription" type="system" pointSize="34"/>
+                                        <nil key="textColor"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                </subviews>
+                                <constraints>
+                                    <constraint firstItem="qXO-4v-uAm" firstAttribute="top" secondItem="C3Y-YA-pH7" secondAttribute="bottom" id="0Ql-yR-kcN"/>
+                                    <constraint firstItem="qXO-4v-uAm" firstAttribute="height" secondItem="C3Y-YA-pH7" secondAttribute="height" id="x30-ef-xwy"/>
+                                </constraints>
+                            </stackView>
+                            <stackView opaque="NO" contentMode="scaleToFill" spacing="2" translatesAutoresizingMaskIntoConstraints="NO" id="4yf-Aa-bS7">
+                                <rect key="frame" x="0.0" y="290" width="375" height="92.5"/>
+                                <subviews>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" reversesTitleShadowWhenHighlighted="YES" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Het-73-Gzi">
+                                        <rect key="frame" x="0.0" y="0.0" width="92.5" height="92.5"/>
+                                        <color key="backgroundColor" cocoaTouchSystemColor="groupTableViewBackgroundColor"/>
+                                        <constraints>
+                                            <constraint firstAttribute="width" secondItem="Het-73-Gzi" secondAttribute="height" multiplier="1:1" id="Sy6-sX-Azd"/>
+                                        </constraints>
+                                        <fontDescription key="fontDescription" name=".AppleSystemUIFont" family=".AppleSystemUIFont" pointSize="25"/>
+                                        <inset key="contentEdgeInsets" minX="0.0" minY="1" maxX="0.0" maxY="1"/>
+                                        <state key="normal" title="7"/>
+                                        <connections>
+                                            <action selector="numbers:" destination="BYZ-38-t0r" eventType="touchUpInside" id="Ohs-vy-hAw"/>
+                                        </connections>
+                                    </button>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" reversesTitleShadowWhenHighlighted="YES" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="6Ht-te-X39">
+                                        <rect key="frame" x="94.5" y="0.0" width="92" height="92.5"/>
+                                        <color key="backgroundColor" cocoaTouchSystemColor="groupTableViewBackgroundColor"/>
+                                        <fontDescription key="fontDescription" name=".AppleSystemUIFont" family=".AppleSystemUIFont" pointSize="25"/>
+                                        <inset key="contentEdgeInsets" minX="0.0" minY="1" maxX="0.0" maxY="1"/>
+                                        <state key="normal" title="8"/>
+                                        <connections>
+                                            <action selector="numbers:" destination="BYZ-38-t0r" eventType="touchUpInside" id="2a8-hr-WIZ"/>
+                                        </connections>
+                                    </button>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" reversesTitleShadowWhenHighlighted="YES" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="taf-Z4-K3d">
+                                        <rect key="frame" x="188.5" y="0.0" width="92.5" height="92.5"/>
+                                        <color key="backgroundColor" cocoaTouchSystemColor="groupTableViewBackgroundColor"/>
+                                        <fontDescription key="fontDescription" name=".AppleSystemUIFont" family=".AppleSystemUIFont" pointSize="25"/>
+                                        <inset key="contentEdgeInsets" minX="0.0" minY="1" maxX="0.0" maxY="1"/>
+                                        <state key="normal" title="9"/>
+                                        <connections>
+                                            <action selector="numbers:" destination="BYZ-38-t0r" eventType="touchUpInside" id="4fC-RT-svc"/>
+                                        </connections>
+                                    </button>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" reversesTitleShadowWhenHighlighted="YES" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Ph2-jv-h6H">
+                                        <rect key="frame" x="283" y="0.0" width="92" height="92.5"/>
+                                        <color key="backgroundColor" red="1" green="0.5" blue="0.0" alpha="1" colorSpace="calibratedRGB"/>
+                                        <fontDescription key="fontDescription" name=".AppleSystemUIFont" family=".AppleSystemUIFont" pointSize="25"/>
+                                        <inset key="contentEdgeInsets" minX="0.0" minY="1" maxX="0.0" maxY="1"/>
+                                        <state key="normal" title="SEL"/>
+                                        <connections>
+                                            <action selector="next:" destination="BYZ-38-t0r" eventType="touchUpInside" id="Knc-V1-3Xl"/>
+                                        </connections>
+                                    </button>
+                                </subviews>
+                                <constraints>
+                                    <constraint firstItem="Ph2-jv-h6H" firstAttribute="width" secondItem="Het-73-Gzi" secondAttribute="width" id="3Sx-Ff-cM2"/>
+                                    <constraint firstItem="taf-Z4-K3d" firstAttribute="height" secondItem="Het-73-Gzi" secondAttribute="height" id="5R7-MX-ErO"/>
+                                    <constraint firstItem="6Ht-te-X39" firstAttribute="width" secondItem="Het-73-Gzi" secondAttribute="width" id="Nf5-SV-m5o"/>
+                                    <constraint firstItem="taf-Z4-K3d" firstAttribute="width" secondItem="Het-73-Gzi" secondAttribute="width" id="QCS-KG-aFD"/>
+                                    <constraint firstItem="6Ht-te-X39" firstAttribute="height" secondItem="Het-73-Gzi" secondAttribute="height" id="Zcr-QH-vs2"/>
+                                    <constraint firstItem="Ph2-jv-h6H" firstAttribute="height" secondItem="Het-73-Gzi" secondAttribute="height" id="bJZ-cG-ZlH"/>
+                                </constraints>
+                                <viewLayoutGuide key="safeArea" id="aBN-OW-2Yi"/>
+                            </stackView>
+                            <stackView opaque="NO" contentMode="scaleToFill" spacing="2" translatesAutoresizingMaskIntoConstraints="NO" id="b9A-br-HMG">
+                                <rect key="frame" x="0.0" y="384.5" width="375" height="92"/>
+                                <subviews>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" reversesTitleShadowWhenHighlighted="YES" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="f8Z-IZ-6yM">
+                                        <rect key="frame" x="0.0" y="0.0" width="92.5" height="92"/>
+                                        <color key="backgroundColor" cocoaTouchSystemColor="groupTableViewBackgroundColor"/>
+                                        <constraints>
+                                            <constraint firstAttribute="width" secondItem="f8Z-IZ-6yM" secondAttribute="height" multiplier="1:1" id="bky-ha-VXA"/>
+                                        </constraints>
+                                        <fontDescription key="fontDescription" name=".AppleSystemUIFont" family=".AppleSystemUIFont" pointSize="25"/>
+                                        <inset key="contentEdgeInsets" minX="0.0" minY="1" maxX="0.0" maxY="1"/>
+                                        <state key="normal" title="4"/>
+                                        <connections>
+                                            <action selector="numbers:" destination="BYZ-38-t0r" eventType="touchUpInside" id="V7k-ZL-mQu"/>
+                                        </connections>
+                                    </button>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" reversesTitleShadowWhenHighlighted="YES" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="dY7-VT-Eo7">
+                                        <rect key="frame" x="94.5" y="0.0" width="92" height="92"/>
+                                        <color key="backgroundColor" cocoaTouchSystemColor="groupTableViewBackgroundColor"/>
+                                        <fontDescription key="fontDescription" name=".AppleSystemUIFont" family=".AppleSystemUIFont" pointSize="25"/>
+                                        <inset key="contentEdgeInsets" minX="0.0" minY="1" maxX="0.0" maxY="1"/>
+                                        <state key="normal" title="5"/>
+                                        <connections>
+                                            <action selector="numbers:" destination="BYZ-38-t0r" eventType="touchUpInside" id="2Xz-jY-jBB"/>
+                                        </connections>
+                                    </button>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" reversesTitleShadowWhenHighlighted="YES" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="10S-lN-FPg">
+                                        <rect key="frame" x="188.5" y="0.0" width="92.5" height="92"/>
+                                        <color key="backgroundColor" cocoaTouchSystemColor="groupTableViewBackgroundColor"/>
+                                        <fontDescription key="fontDescription" name=".AppleSystemUIFont" family=".AppleSystemUIFont" pointSize="25"/>
+                                        <inset key="contentEdgeInsets" minX="0.0" minY="1" maxX="0.0" maxY="1"/>
+                                        <state key="normal" title="6"/>
+                                        <connections>
+                                            <action selector="numbers:" destination="BYZ-38-t0r" eventType="touchUpInside" id="tO0-P2-Zle"/>
+                                        </connections>
+                                    </button>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" reversesTitleShadowWhenHighlighted="YES" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="bNY-3q-zzf">
+                                        <rect key="frame" x="283" y="0.0" width="92" height="92"/>
+                                        <color key="backgroundColor" red="1" green="0.5" blue="0.0" alpha="1" colorSpace="calibratedRGB"/>
+                                        <fontDescription key="fontDescription" name=".AppleSystemUIFont" family=".AppleSystemUIFont" pointSize="25"/>
+                                        <inset key="contentEdgeInsets" minX="0.0" minY="1" maxX="0.0" maxY="1"/>
+                                        <state key="normal" title="D / I">
+                                            <color key="titleColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                        </state>
+                                        <connections>
+                                            <action selector="solver:" destination="BYZ-38-t0r" eventType="touchUpInside" id="olG-qE-9NA"/>
+                                        </connections>
+                                    </button>
+                                </subviews>
+                                <constraints>
+                                    <constraint firstItem="dY7-VT-Eo7" firstAttribute="height" secondItem="f8Z-IZ-6yM" secondAttribute="height" id="Dwk-Nq-RJj"/>
+                                    <constraint firstItem="10S-lN-FPg" firstAttribute="height" secondItem="f8Z-IZ-6yM" secondAttribute="height" id="YKU-7V-EO3"/>
+                                    <constraint firstItem="bNY-3q-zzf" firstAttribute="height" secondItem="f8Z-IZ-6yM" secondAttribute="height" id="mHn-zv-zCg"/>
+                                    <constraint firstItem="dY7-VT-Eo7" firstAttribute="width" secondItem="f8Z-IZ-6yM" secondAttribute="width" id="tZG-fI-bAM"/>
+                                    <constraint firstItem="bNY-3q-zzf" firstAttribute="width" secondItem="f8Z-IZ-6yM" secondAttribute="width" id="ttL-4M-zEQ"/>
+                                    <constraint firstItem="10S-lN-FPg" firstAttribute="width" secondItem="f8Z-IZ-6yM" secondAttribute="width" id="yYw-ex-eN0"/>
+                                </constraints>
+                                <viewLayoutGuide key="safeArea" id="f2P-Je-2CS"/>
+                            </stackView>
+                            <stackView opaque="NO" contentMode="scaleToFill" spacing="2" translatesAutoresizingMaskIntoConstraints="NO" id="HUF-dI-JgJ">
+                                <rect key="frame" x="0.0" y="478.5" width="375" height="92.5"/>
+                                <subviews>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" reversesTitleShadowWhenHighlighted="YES" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="OeF-p0-bEZ">
+                                        <rect key="frame" x="0.0" y="0.0" width="92.5" height="92.5"/>
+                                        <color key="backgroundColor" cocoaTouchSystemColor="groupTableViewBackgroundColor"/>
+                                        <constraints>
+                                            <constraint firstAttribute="width" secondItem="OeF-p0-bEZ" secondAttribute="height" multiplier="1:1" id="DKM-Q4-5Hz"/>
+                                        </constraints>
+                                        <fontDescription key="fontDescription" name=".AppleSystemUIFont" family=".AppleSystemUIFont" pointSize="25"/>
+                                        <inset key="contentEdgeInsets" minX="0.0" minY="1" maxX="0.0" maxY="1"/>
+                                        <state key="normal" title="1"/>
+                                        <connections>
+                                            <action selector="numbers:" destination="BYZ-38-t0r" eventType="touchUpInside" id="8Ab-wd-UdF"/>
+                                        </connections>
+                                    </button>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" reversesTitleShadowWhenHighlighted="YES" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="hCY-ai-hZ4">
+                                        <rect key="frame" x="94.5" y="0.0" width="92" height="92.5"/>
+                                        <color key="backgroundColor" cocoaTouchSystemColor="groupTableViewBackgroundColor"/>
+                                        <fontDescription key="fontDescription" name=".AppleSystemUIFont" family=".AppleSystemUIFont" pointSize="25"/>
+                                        <inset key="contentEdgeInsets" minX="0.0" minY="1" maxX="0.0" maxY="1"/>
+                                        <state key="normal" title="2"/>
+                                        <connections>
+                                            <action selector="numbers:" destination="BYZ-38-t0r" eventType="touchUpInside" id="g2M-jB-vVp"/>
+                                        </connections>
+                                    </button>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" reversesTitleShadowWhenHighlighted="YES" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="KZu-uE-XR3">
+                                        <rect key="frame" x="188.5" y="0.0" width="92.5" height="92.5"/>
+                                        <color key="backgroundColor" cocoaTouchSystemColor="groupTableViewBackgroundColor"/>
+                                        <fontDescription key="fontDescription" name=".AppleSystemUIFont" family=".AppleSystemUIFont" pointSize="25"/>
+                                        <inset key="contentEdgeInsets" minX="0.0" minY="1" maxX="0.0" maxY="1"/>
+                                        <state key="normal" title="3"/>
+                                        <connections>
+                                            <action selector="numbers:" destination="BYZ-38-t0r" eventType="touchUpInside" id="fD8-1L-L1d"/>
+                                        </connections>
+                                    </button>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" reversesTitleShadowWhenHighlighted="YES" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="zL5-V1-Tov">
+                                        <rect key="frame" x="283" y="0.0" width="92" height="92.5"/>
+                                        <color key="backgroundColor" cocoaTouchSystemColor="groupTableViewBackgroundColor"/>
+                                        <fontDescription key="fontDescription" name=".AppleSystemUIFont" family=".AppleSystemUIFont" pointSize="25"/>
+                                        <inset key="contentEdgeInsets" minX="0.0" minY="1" maxX="0.0" maxY="1"/>
+                                        <state key="normal" title="BS"/>
+                                        <connections>
+                                            <action selector="numbers:" destination="BYZ-38-t0r" eventType="touchUpInside" id="ZBj-KI-vQZ"/>
+                                        </connections>
+                                    </button>
+                                </subviews>
+                                <constraints>
+                                    <constraint firstItem="KZu-uE-XR3" firstAttribute="height" secondItem="OeF-p0-bEZ" secondAttribute="height" id="1Jw-gt-xiW"/>
+                                    <constraint firstItem="hCY-ai-hZ4" firstAttribute="width" secondItem="OeF-p0-bEZ" secondAttribute="width" id="VLU-hd-keB"/>
+                                    <constraint firstItem="KZu-uE-XR3" firstAttribute="width" secondItem="OeF-p0-bEZ" secondAttribute="width" id="nGN-5D-xmg"/>
+                                    <constraint firstItem="hCY-ai-hZ4" firstAttribute="height" secondItem="OeF-p0-bEZ" secondAttribute="height" id="nNb-Ob-hwb"/>
+                                    <constraint firstItem="zL5-V1-Tov" firstAttribute="height" secondItem="OeF-p0-bEZ" secondAttribute="height" id="ooP-4b-Z51"/>
+                                    <constraint firstItem="zL5-V1-Tov" firstAttribute="width" secondItem="OeF-p0-bEZ" secondAttribute="width" id="qgU-ff-veI"/>
+                                </constraints>
+                                <viewLayoutGuide key="safeArea" id="8Gs-ai-eyG"/>
+                            </stackView>
+                            <stackView opaque="NO" contentMode="scaleToFill" spacing="2" translatesAutoresizingMaskIntoConstraints="NO" id="PSQ-Ef-Kde">
+                                <rect key="frame" x="0.0" y="573" width="375" height="92"/>
+                                <subviews>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" reversesTitleShadowWhenHighlighted="YES" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="WYg-0U-65Z">
+                                        <rect key="frame" x="0.0" y="0.0" width="92.5" height="92"/>
+                                        <color key="backgroundColor" cocoaTouchSystemColor="groupTableViewBackgroundColor"/>
+                                        <constraints>
+                                            <constraint firstAttribute="width" secondItem="WYg-0U-65Z" secondAttribute="height" multiplier="1:1" id="VR9-j5-9Nm"/>
+                                        </constraints>
+                                        <fontDescription key="fontDescription" name=".AppleSystemUIFont" family=".AppleSystemUIFont" pointSize="25"/>
+                                        <inset key="contentEdgeInsets" minX="0.0" minY="1" maxX="0.0" maxY="1"/>
+                                        <state key="normal" title="0"/>
+                                        <connections>
+                                            <action selector="numbers:" destination="BYZ-38-t0r" eventType="touchUpInside" id="OMC-xF-FYJ"/>
+                                        </connections>
+                                    </button>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" reversesTitleShadowWhenHighlighted="YES" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="zdt-Yy-x6m">
+                                        <rect key="frame" x="94.5" y="0.0" width="92" height="92"/>
+                                        <color key="backgroundColor" cocoaTouchSystemColor="groupTableViewBackgroundColor"/>
+                                        <fontDescription key="fontDescription" name=".AppleSystemUIFont" family=".AppleSystemUIFont" pointSize="18"/>
+                                        <inset key="contentEdgeInsets" minX="0.0" minY="1" maxX="0.0" maxY="1"/>
+                                        <state key="normal" title="."/>
+                                        <connections>
+                                            <action selector="numbers:" destination="BYZ-38-t0r" eventType="touchUpInside" id="Fat-RR-ObA"/>
+                                        </connections>
+                                    </button>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" reversesTitleShadowWhenHighlighted="YES" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="YMm-9W-XDp">
+                                        <rect key="frame" x="188.5" y="0.0" width="92.5" height="92"/>
+                                        <color key="backgroundColor" cocoaTouchSystemColor="groupTableViewBackgroundColor"/>
+                                        <fontDescription key="fontDescription" name=".AppleSystemUIFont" family=".AppleSystemUIFont" pointSize="25"/>
+                                        <inset key="contentEdgeInsets" minX="0.0" minY="1" maxX="0.0" maxY="1"/>
+                                        <state key="normal" title="±"/>
+                                        <connections>
+                                            <action selector="numbers:" destination="BYZ-38-t0r" eventType="touchUpInside" id="xJj-Pz-mbu"/>
+                                        </connections>
+                                    </button>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" reversesTitleShadowWhenHighlighted="YES" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Obs-lJ-e2x">
+                                        <rect key="frame" x="283" y="0.0" width="92" height="92"/>
+                                        <color key="backgroundColor" cocoaTouchSystemColor="groupTableViewBackgroundColor"/>
+                                        <fontDescription key="fontDescription" name=".AppleSystemUIFont" family=".AppleSystemUIFont" pointSize="25"/>
+                                        <inset key="contentEdgeInsets" minX="0.0" minY="1" maxX="0.0" maxY="1"/>
+                                        <state key="normal" title="ENTER"/>
+                                        <connections>
+                                            <action selector="numbers:" destination="BYZ-38-t0r" eventType="touchUpInside" id="8g1-wF-qHS"/>
+                                        </connections>
+                                    </button>
+                                </subviews>
+                                <constraints>
+                                    <constraint firstItem="zdt-Yy-x6m" firstAttribute="height" secondItem="WYg-0U-65Z" secondAttribute="height" id="1ra-4U-19O"/>
+                                    <constraint firstItem="zdt-Yy-x6m" firstAttribute="width" secondItem="WYg-0U-65Z" secondAttribute="width" id="PuP-f2-V5e"/>
+                                    <constraint firstItem="Obs-lJ-e2x" firstAttribute="width" secondItem="WYg-0U-65Z" secondAttribute="width" id="Xqw-mY-Oy6"/>
+                                    <constraint firstItem="Obs-lJ-e2x" firstAttribute="height" secondItem="WYg-0U-65Z" secondAttribute="height" id="hQZ-LZ-zeV"/>
+                                    <constraint firstItem="YMm-9W-XDp" firstAttribute="height" secondItem="WYg-0U-65Z" secondAttribute="height" id="jaR-JB-eL5"/>
+                                    <constraint firstItem="YMm-9W-XDp" firstAttribute="width" secondItem="WYg-0U-65Z" secondAttribute="width" id="tkC-bn-Mcm"/>
+                                </constraints>
+                                <viewLayoutGuide key="safeArea" id="FLA-ZQ-rac"/>
+                            </stackView>
+                        </subviews>
+                        <color key="backgroundColor" cocoaTouchSystemColor="tableCellGroupedBackgroundColor"/>
+                        <color key="tintColor" cocoaTouchSystemColor="darkTextColor"/>
+                        <constraints>
+                            <constraint firstItem="PSQ-Ef-Kde" firstAttribute="leading" secondItem="6Tk-OE-BBY" secondAttribute="leading" id="2B5-P2-Gri"/>
+                            <constraint firstItem="6cO-h8-LDm" firstAttribute="leading" secondItem="6Tk-OE-BBY" secondAttribute="leading" constant="10" id="4Og-2h-cao"/>
+                            <constraint firstItem="4yf-Aa-bS7" firstAttribute="top" secondItem="6cO-h8-LDm" secondAttribute="bottom" constant="7" id="52T-nJ-9th"/>
+                            <constraint firstItem="6Tk-OE-BBY" firstAttribute="trailing" secondItem="kWx-Re-7Ir" secondAttribute="trailing" constant="10" id="6Ep-fd-fXw"/>
+                            <constraint firstItem="6cO-h8-LDm" firstAttribute="top" secondItem="kWx-Re-7Ir" secondAttribute="bottom" constant="8" id="9jO-uZ-LRO"/>
+                            <constraint firstItem="kWx-Re-7Ir" firstAttribute="top" secondItem="6Tk-OE-BBY" secondAttribute="top" constant="8" id="B88-rI-IEU"/>
+                            <constraint firstItem="6Tk-OE-BBY" firstAttribute="trailing" secondItem="6cO-h8-LDm" secondAttribute="trailing" constant="10" id="BmW-Z8-hhW"/>
+                            <constraint firstItem="6cO-h8-LDm" firstAttribute="height" secondItem="kWx-Re-7Ir" secondAttribute="height" id="CsB-fU-KCB"/>
+                            <constraint firstItem="4yf-Aa-bS7" firstAttribute="leading" secondItem="6Tk-OE-BBY" secondAttribute="leading" id="MKD-k5-L7c"/>
+                            <constraint firstItem="6Tk-OE-BBY" firstAttribute="trailing" secondItem="PSQ-Ef-Kde" secondAttribute="trailing" id="Xvq-j1-Ftm"/>
+                            <constraint firstItem="6Tk-OE-BBY" firstAttribute="bottom" secondItem="PSQ-Ef-Kde" secondAttribute="bottom" constant="2" id="ZlF-2k-SlG"/>
+                            <constraint firstItem="6Tk-OE-BBY" firstAttribute="trailing" secondItem="HUF-dI-JgJ" secondAttribute="trailing" id="aPY-qa-w8Y"/>
+                            <constraint firstItem="HUF-dI-JgJ" firstAttribute="leading" secondItem="6Tk-OE-BBY" secondAttribute="leading" id="bHL-4w-8jM"/>
+                            <constraint firstItem="kWx-Re-7Ir" firstAttribute="leading" secondItem="6Tk-OE-BBY" secondAttribute="leading" constant="10" id="dCc-oF-8Y9"/>
+                            <constraint firstItem="HUF-dI-JgJ" firstAttribute="top" secondItem="b9A-br-HMG" secondAttribute="bottom" constant="2" id="mMY-DY-ity"/>
+                            <constraint firstItem="6Tk-OE-BBY" firstAttribute="trailing" secondItem="4yf-Aa-bS7" secondAttribute="trailing" id="pmM-z8-BBW"/>
+                            <constraint firstItem="b9A-br-HMG" firstAttribute="leading" secondItem="6Tk-OE-BBY" secondAttribute="leading" id="t0c-yK-ZsH"/>
+                            <constraint firstItem="PSQ-Ef-Kde" firstAttribute="top" secondItem="HUF-dI-JgJ" secondAttribute="bottom" constant="2" id="tfh-5S-E0Z"/>
+                            <constraint firstItem="b9A-br-HMG" firstAttribute="top" secondItem="4yf-Aa-bS7" secondAttribute="bottom" constant="2" id="vWa-la-RHT"/>
+                            <constraint firstItem="6Tk-OE-BBY" firstAttribute="trailing" secondItem="b9A-br-HMG" secondAttribute="trailing" id="vwp-0p-jAq"/>
+                        </constraints>
                         <viewLayoutGuide key="safeArea" id="6Tk-OE-BBY"/>
                     </view>
+                    <connections>
+                        <outlet property="bs" destination="zL5-V1-Tov" id="5F0-0Q-sas"/>
+                        <outlet property="data0" destination="Lte-2g-xUf" id="nSE-zI-7ap"/>
+                        <outlet property="data0entry" destination="JBy-XD-dRG" id="6hq-LJ-Jen"/>
+                        <outlet property="data1" destination="bOt-qY-vK9" id="fOP-Eu-Gax"/>
+                        <outlet property="data1entry" destination="9fd-kO-Cn5" id="1vo-Tb-OqF"/>
+                        <outlet property="enter" destination="Obs-lJ-e2x" id="XM7-sG-p7U"/>
+                        <outlet property="label0" destination="C3Y-YA-pH7" id="nYl-Q0-CW8"/>
+                        <outlet property="label1" destination="qXO-4v-uAm" id="YH0-Rh-TZS"/>
+                        <outlet property="ref0" destination="X7J-Om-qab" id="R5h-3d-M69"/>
+                        <outlet property="ref1" destination="Ppd-2d-drj" id="QXP-rb-XRh"/>
+                        <outlet property="refLatitude" destination="W3m-A1-S4d" id="mEn-4Y-0NG"/>
+                        <outlet property="refLongitude" destination="o13-lD-e63" id="wLu-ft-2NP"/>
+                        <outlet property="sel" destination="Ph2-jv-h6H" id="ZQE-oS-KYo"/>
+                        <outlet property="solution" destination="bNY-3q-zzf" id="wGf-XG-9Ae"/>
+                    </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="dkx-z0-nzr" sceneMemberID="firstResponder"/>
             </objects>
+            <point key="canvasLocation" x="519.375" y="240.8450704225352"/>
         </scene>
     </scenes>
 </document>
