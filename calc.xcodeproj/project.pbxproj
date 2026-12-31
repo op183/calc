@@ -14,7 +14,6 @@
 		E67D7AF21F34B32E000664EC /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = E67D7AF11F34B32E000664EC /* AppDelegate.swift */; };
 		E67D7AF41F34B32E000664EC /* ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = E67D7AF31F34B32E000664EC /* ViewController.swift */; };
 		E67D7AF91F34B32E000664EC /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = E67D7AF81F34B32E000664EC /* Assets.xcassets */; };
-		E67D7AFC1F34B32E000664EC /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = E67D7AFA1F34B32E000664EC /* LaunchScreen.storyboard */; };
 		E68045CA30DC7C04006D1E7F /* CalcApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = E68045C930DC7C04006D1E7F /* CalcApp.swift */; };
 /* End PBXBuildFile section */
 
@@ -88,7 +87,6 @@
 				E67D7AF11F34B32E000664EC /* AppDelegate.swift */,
 				E67D7AF31F34B32E000664EC /* ViewController.swift */,
 				E67D7AF81F34B32E000664EC /* Assets.xcassets */,
-				E67D7AFA1F34B32E000664EC /* LaunchScreen.storyboard */,
 				E67D7AFD1F34B32E000664EC /* Info.plist */,
 				E676251D1F37940E0043380C /* Input.swift */,
 				E68045C930DC7C04006D1E7F /* CalcApp.swift */,
@@ -157,7 +155,6 @@
 			buildActionMask = 2147483647;
 			files = (
 				E644107B1F8771D200B91D36 /* 00README.txt in Resources */,
-				E67D7AFC1F34B32E000664EC /* LaunchScreen.storyboard in Resources */,
 				E67D7AF91F34B32E000664EC /* Assets.xcassets in Resources */,
 				E644107D1F8771D200B91D36 /* CMakeLists.txt in Resources */,
 			);
@@ -179,16 +176,6 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
-
-/* Begin PBXVariantGroup section */
-		E67D7AFA1F34B32E000664EC /* LaunchScreen.storyboard */ = {
-			isa = PBXVariantGroup;
-			children = (
-			);
-			name = LaunchScreen.storyboard;
-			sourceTree = "<group>";
-		};
-/* End PBXVariantGroup section */
 
 /* Begin XCBuildConfiguration section */
 		E67D7AFE1F34B32E000664EC /* Debug */ = {
