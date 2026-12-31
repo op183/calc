@@ -72,16 +72,28 @@ extension Double {
             //let deg = calc.round(self, toNearest: 0.00000001)
             return "\(self)\u{00b0}"
         case .dm:
-            let deg = Int(abs(self))
+            var deg = Int(abs(self))
             let min = (abs(self) - Double(deg))*60.0
-            let rmin = calc.round(min, toNearest: 0.000001)
+            var rmin = calc.round(min, toNearest: 0.000001)
+            if rmin < 60.0 {} else {
+                rmin -= 60.0
+                deg += 1
+            }
             return "\(sign)\(deg)\u{00b0}\(rmin)'"
         case .dms:
-            let deg = Int(abs(self))
+            var deg = Int(abs(self))
             let min = (abs(self) - Double(deg))*60.0
-            let minI = Int(min)
+            var minI = Int(min)
             let sec = (min - Double(minI))*60.0
-            let rsec = calc.round(sec, toNearest: 0.0001)
+            var rsec = calc.round(sec, toNearest: 0.0001)
+            if rsec < 60.0 {} else {
+                rsec -= 60.0
+                minI += 1
+            }
+            if minI < 60 {} else {
+                minI -= 60
+                deg += 1
+            }
             return "\(sign)\(deg)\u{00b0}\(minI)'\(rsec)\""
         }
     }
