@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="How to enter coordinates and use the Geo Calculator keypad.">
+  <title>Geo Calculator Keypad Help</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #f5f6f8;
+      color: #172033;
+    }
+    body { margin: 0; }
+    main {
+      box-sizing: border-box;
+      width: min(100% - 32px, 760px);
+      margin: 48px auto;
+      padding: 32px;
+      border-radius: 20px;
+      background: #fff;
+      box-shadow: 0 12px 40px rgb(23 32 51 / 8%);
+    }
+    h1 { margin-top: 0; line-height: 1.15; }
+    h2 { margin-top: 1.6em; }
+    a { color: #b94a08; }
+    code { font-size: 0.95em; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: 10px 12px; border-bottom: 1px solid #d8dce3; text-align: left; vertical-align: top; }
+    th { white-space: nowrap; }
+    @media (prefers-color-scheme: dark) {
+      :root { background: #101722; color: #f1f3f6; }
+      main { background: #1b2635; box-shadow: none; }
+      a { color: #ff9a57; }
+      th, td { border-color: #3a4655; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Keypad and input guide</h1>
+    <p>Choose an input field, enter its value with the keypad, then press <strong>↵ Return</strong> to accept it. Return moves selection to the next field.</p>
+
+    <h2>Entering coordinates and angles</h2>
+    <ul>
+      <li>Tap <strong>.</strong> once for a decimal value, such as <code>40.5</code> degrees.</li>
+      <li>For degrees, minutes, and seconds, tap <strong>.</strong> twice between each part. For example, enter <code>40..30..15</code> for 40° 30′ 15″.</li>
+      <li>Distance fields use a single decimal point. Double-dot notation is for latitude, longitude, and azimuth only.</li>
+      <li>After entering digits, tap <strong>±</strong> to switch the sign of the value.</li>
+      <li>Tap <strong>↤</strong> to delete the last character entered.</li>
+    </ul>
+
+    <h2>Return, Tab, and calculating</h2>
+    <ul>
+      <li><strong>↵ Return</strong> accepts the value currently being entered and advances to the next field.</li>
+      <li><strong>⇥ Tab</strong> moves to the next field without accepting a value that is still being typed. Press Return first if you want to keep that value.</li>
+      <li>After accepting the final field, selection wraps to the first field. Press <strong>↵ Return</strong> once more to calculate.</li>
+    </ul>
+
+    <h2>Direct and inverse calculations</h2>
+    <p>Direct mode uses a starting latitude and longitude, an azimuth, and a distance. Inverse mode uses the starting latitude and longitude plus the destination latitude and longitude.</p>
+    <ul>
+      <li>Tap <strong>↨</strong> to switch the second row between azimuth plus distance and destination latitude plus longitude. Switching modes clears the second-row values.</li>
+      <li>After a direct result, tap <strong>↨</strong> to switch to inverse mode and reverse the points: the calculated endpoint becomes the first point, and the original start becomes the second point.</li>
+      <li>After an inverse result, tap <strong>↨</strong> to switch back to direct mode.</li>
+    </ul>
+
+    <h2>Formats and units</h2>
+    <ul>
+      <li>Tap the distance unit label to cycle between meters (<code>m</code>), feet (<code>ft</code>), and nautical miles (<code>Nm</code>).</li>
+      <li>Tap a result to cycle its displayed angle or distance format.</li>
+    </ul>
+
+    <p><a href="index.html">Geo Calculator Support</a></p>
+  </main>
+</body>
+</html>

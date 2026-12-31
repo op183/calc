@@ -123,6 +123,7 @@ final class CalculatorModel {
                 input = Input(type: fields[selectedIndex].type)
                 inputDisplay = ""
                 resultLines = []
+                selectField((selectedIndex + 1) % fields.count)
                 return
             }
             guard fields.allSatisfy({ !$0.value.isNaN }) else {
@@ -151,12 +152,39 @@ final class CalculatorModel {
 
     func toggleSolution() {
         click()
-        guard selectedIndex >= 2 else {
+
+        if !resultLines.isEmpty && currentResult.resultType == .direct {
+            fields[0] = CalculatorField(
+                label: "φ₀",
+                text: currentResult.lat2.deg(angleFormat: currentAngleFormat),
+                value: currentResult.lat2,
+                type: .latitude
+            )
+            fields[1] = CalculatorField(
+                label: "λ₀",
+                text: currentResult.lon2.deg(angleFormat: currentAngleFormat),
+                value: currentResult.lon2,
+                type: .longitude
+            )
+            fields[2] = CalculatorField(
+                label: "φ₁",
+                text: currentResult.lat1.deg(angleFormat: currentAngleFormat),
+                value: currentResult.lat1,
+                type: .latitude
+            )
+            fields[3] = CalculatorField(
+                label: "λ₁",
+                text: currentResult.lon1.deg(angleFormat: currentAngleFormat),
+                value: currentResult.lon1,
+                type: .longitude
+            )
             selectedIndex = 2
-            input = Input(type: fields[selectedIndex].type)
+            input = Input(type: .latitude)
             inputDisplay = ""
+            resultLines = []
             return
         }
+
         resultLines = []
         inputDisplay = ""
         if fields[2].type == .azimuth {
