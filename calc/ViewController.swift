@@ -1,118 +1,84 @@
-//
-//  ViewController.swift
-//  calc
-//
-//  Created by Ivo Vacek on 04/08/2017.
-//  Copyright © 2017 Ivo Vacek. All rights reserved.
-//
-
-import UIKit
+import SwiftUI
 import AudioToolbox
 
 
-struct Entry {
-    var idx = 0
-    var arr: [(label: UILabel, stringValue: UILabel, value: Double, type: EntryType)]
-    mutating func next()->EntryType {
-        if arr.isEmpty {
-            idx = -1
-            return .invalid
+enum AngleFormat {
+    case d, dm, dms
+
+    mutating func next() {
+        switch self {
+        case .d: self = .dm
+        case .dm: self = .dms
+        case .dms: self = .d
         }
-        idx = (idx + 1) % arr.count
-        let label = arr[idx].label
-        // reset
-        for a in arr {
-            a.label.backgroundColor = nil
-        }
-        label.backgroundColor = UIColor.orange //UIColor(white: 0.95, alpha: 1.0)
-        return arr[idx].type
-    }
-    mutating func set(text: String, value: Double) {
-        arr[idx].stringValue.text = text
-        arr[idx].value = value
     }
 }
 
-enum AngleFormat {
-    case d, dm, dms
-    mutating func next() {
-        switch self {
-        case .d:
-            self = .dm
-        case .dm:
-            self = .dms
-        case .dms:
-            self = .d
-        }
-    }
-}
 enum DistanceFormat {
     case m, ft, Nm
+
     mutating func next() {
         switch self {
-        case .m:
-            self = .ft
-        case .ft:
-            self = .Nm
-        case .Nm:
-            self = .m
+        case .m: self = .ft
+        case .ft: self = .Nm
+        case .Nm: self = .m
+        }
+    }
+
+    var label: String {
+        switch self {
+        case .m: "[m]"
+        case .ft: "[ft]"
+        case .Nm: "[Nm]"
         }
     }
 }
-    
+
 enum ResultType {
     case direct, inverse
 }
 
 extension Double {
-    func deg(angleFormat: AngleFormat)->String {
+    func deg(angleFormat: AngleFormat) -> String {
         let sign = self < 0 ? "-" : "+"
-        switch angleFormat{
+        switch angleFormat {
         case .d:
-            //let deg = calc.round(self, toNearest: 0.00000001)
-            return "\(self)\u{00b0}"
+            return "\(self)°"
         case .dm:
-            var deg = Int(abs(self))
-            let min = (abs(self) - Double(deg))*60.0
-            var rmin = calc.round(min, toNearest: 0.000001)
-            if rmin < 60.0 {} else {
-                rmin -= 60.0
-                deg += 1
+            var degrees = Int(abs(self))
+            var minutes = calc.round((abs(self) - Double(degrees)) * 60, toNearest: 0.000001)
+            if minutes >= 60 {
+                minutes -= 60
+                degrees += 1
             }
-            return "\(sign)\(deg)\u{00b0}\(rmin)'"
+            return "\(sign)\(degrees)°\(minutes)'"
         case .dms:
-            var deg = Int(abs(self))
-            let min = (abs(self) - Double(deg))*60.0
-            var minI = Int(min)
-            let sec = (min - Double(minI))*60.0
-            var rsec = calc.round(sec, toNearest: 0.0001)
-            if rsec < 60.0 {} else {
-                rsec -= 60.0
-                minI += 1
+            var degrees = Int(abs(self))
+            let minutes = (abs(self) - Double(degrees)) * 60
+            var wholeMinutes = Int(minutes)
+            var seconds = calc.round((minutes - Double(wholeMinutes)) * 60, toNearest: 0.0001)
+            if seconds >= 60 {
+                seconds -= 60
+                wholeMinutes += 1
             }
-            if minI < 60 {} else {
-                minI -= 60
-                deg += 1
+            if wholeMinutes >= 60 {
+                wholeMinutes -= 60
+                degrees += 1
             }
-            return "\(sign)\(deg)\u{00b0}\(minI)'\(rsec)\""
+            return "\(sign)\(degrees)°\(wholeMinutes)'\(seconds)\""
         }
     }
+
     func dist(distanceFormat: DistanceFormat) -> String {
         switch distanceFormat {
-        case .m:
-            let res = calc.round(self, toNearest: 0.0001)
-            return "\(res) m"
-        case .ft:
-            let res = calc.round(self*3.28084, toNearest: 0.001)
-            return "\(res) ft"
-        case .Nm:
-            let res = calc.round(self*0.000539957, toNearest: 0.000001)
-            return "\(res) Nm"
+        case .m: "\(calc.round(self, toNearest: 0.0001)) m"
+        case .ft: "\(calc.round(self * 3.28084, toNearest: 0.001)) ft"
+        case .Nm: "\(calc.round(self * 0.000539957, toNearest: 0.000001)) Nm"
         }
     }
 }
 
-struct Result {
+struct CalculatorResult {
     var lat1 = 0.0
     var lon1 = 0.0
     var lat2 = 0.0
@@ -122,277 +88,263 @@ struct Result {
     var resultType = ResultType.direct
 }
 
-class ViewController: UIViewController {
-    // result and input
-    @IBOutlet weak var label0: UILabel!
-    @IBOutlet weak var label1: UILabel!
-    
-    // ref
-    @IBOutlet weak var ref0: UILabel!
-    @IBOutlet weak var ref1: UILabel!    
-    @IBOutlet weak var refLatitude: UILabel!
-    @IBOutlet weak var refLongitude: UILabel!
-    
-    // action data
-    @IBOutlet weak var data0: UILabel!
-    @IBOutlet weak var data0entry: UILabel!
-    @IBOutlet weak var data1: UILabel!
-    @IBOutlet weak var data1entry: UILabel!
-    
-    @IBOutlet weak var sel: UIButton!
-    @IBOutlet weak var solution: UIButton!
-    @IBOutlet weak var bs: UIButton!
-    @IBOutlet weak var enter: UIButton!
-    
-    func click() {
-        let systemSoundId: SystemSoundID = 1104
-        AudioServicesPlaySystemSound(systemSoundId)
-    }
-    
-    func clickError() {
-        let systemSoundId: SystemSoundID = 1111
-        AudioServicesPlaySystemSound(systemSoundId)
-    }
-    
-    func solve()->Result {
-        // init solver
-        let a = 6378137.0, f = 1/298.257223563; /* WGS84 */
-        var g = geod_geodesic()
-        geod_init(&g, a, f)
-        
-        let p = entryParameters.arr.map { (a) -> Double in
-            a.value
-        }
-        let t = entryParameters.arr[2].type
-        if t == .azimuth {
-            var lat2 = 0.0
-            var lon2 = 0.0
-            var azi2 = 0.0
-            var dist = 0.0
-            switch currentDistanceFormat {
-            case .m:
-                dist = p[3]
-            case .ft:
-                dist = p[3]/3.28084
-            case .Nm:
-                dist = p[3]/0.000539957
-            }
-            geod_direct(&g, p[0], p[1], p[2], dist, &lat2, &lon2, &azi2)
-            print("direct", p, lat2, lon2, azi2)
-            return Result(lat1: p[0], lon1: p[1], lat2: lat2, lon2: lon2, dist12: dist, azi12: p[2],  resultType: .direct)
-        } else {
-            var s12 = 0.0
-            var azi1 = 0.0
-            var azi2 = 0.0
-            geod_inverse(&g, p[0], p[1], p[2], p[3], &s12, &azi1, &azi2);
-            print("inverse", p, s12, azi1, azi2)
-            return Result(lat1: p[0], lon1: p[1], lat2: p[2], lon2: p[3], dist12: s12, azi12: azi1, resultType: .inverse)
-        }
-    }
-    
-    @IBAction func numbers(_ sender: UIButton) {
-        // entry field is label1
-        guard let l = sender.titleLabel, let s = l.text else { return } // it should never happen
-        var entry: (String, Double)
+struct CalculatorField {
+    var label: String
+    var text = ""
+    var value = Double.nan
+    var type: EntryType
+}
+
+@Observable
+final class CalculatorModel {
+    var fields = [
+        CalculatorField(label: "φ₀", type: .latitude),
+        CalculatorField(label: "λ₀", type: .longitude),
+        CalculatorField(label: "α₁", type: .azimuth),
+        CalculatorField(label: "[m]", type: .distance)
+    ]
+    var selectedIndex = 0
+    var input = Input(type: .latitude)
+    var resultLines: [String] = []
+    var currentDistanceFormat = DistanceFormat.m
+    var currentAngleFormat = AngleFormat.d
+    var currentResult = CalculatorResult()
+
+    var activeEntry: String { inputDisplay }
+    private var inputDisplay = ""
+
+    func tap(_ key: String) {
         click()
-        switch s {
-        case "\u{21b5}":
-            entry = input.put(char: Character("\n"))
+        if key == "↵" {
+            let entry = input.put(char: Character("\n"))
             if !entry.0.isEmpty {
-                entryParameters.set(text: entry.0, value: entry.1)
-                //next(UIButton(type: .infoLight))
-            } else {
-                let c = entryParameters.arr.filter({ (a) -> Bool in
-                    return a.value.isNaN
-                }).count
-                if c > 0 {
-                    clickError()
-                } else {
-                    if label0.text == nil {
-                        let r = solve()
-                        currenResult = r
-                        switch r.resultType {
-                        case .direct:
-                            label0.text = "φ\u{2081} \(r.lat2.deg(angleFormat: currentAngelFormat))"
-                            label1.text = "λ\u{2081} \(r.lon2.deg(angleFormat: currentAngelFormat))"
-                        case .inverse:
-                            let azi = (r.azi12 + 360.0).truncatingRemainder(dividingBy: 360.0)
-                            label0.text = "α\u{2080}\u{2081} \(azi.deg(angleFormat: .d))"
-                            label1.text = "σ\u{2080}\u{2081} \(r.dist12.dist(distanceFormat: currentDistanceFormat))"
-                        }
-                    } else {
-                        print("copy")
-                    }
-                    return
-                }
+                fields[selectedIndex].text = entry.0
+                fields[selectedIndex].value = entry.1
+                input = Input(type: fields[selectedIndex].type)
+                inputDisplay = ""
+                resultLines = []
+                return
             }
-            input = Input(type: entryType)
-        case "\u{21a4}": entry = input.put(char: "\u{232b}")
-        default: entry = input.put(char: Character(s))
-        }
-        label0.text = nil
-        label1.text = s == "\u{21b5}" ? "" : entry.0
-        print(entry.0, entry.1)
-    }
-    
-    
-    @IBAction func solver(_ sender: UIButton) {
-        click()
-        if entryParameters.idx < 2 {
-            entryParameters.idx = 1
-            entryType = entryParameters.next()
-            input = Input(type: entryType)
+            guard fields.allSatisfy({ !$0.value.isNaN }) else {
+                AudioServicesPlaySystemSound(1111)
+                return
+            }
+            solve()
             return
         }
-        label0.text = nil
-        label1.text = nil
-        if entryParameters.arr[2].type == .azimuth {
-            // set inverse solution
-            data0.text = "φ\u{2081}"
-            data0entry.text = nil
-            data1.text = "λ\u{2081}"
-            data1entry.text = nil
-            entryParameters.arr[2].type = .latitude
-            entryParameters.arr[2].value = .nan
-            entryParameters.arr[3].type = .longitude
-            entryParameters.arr[3].value = .nan
+
+        let entry = input.put(char: Character(key == "↤" ? "⌫" : key))
+        inputDisplay = entry.0
+        resultLines = []
+    }
+
+    func selectNext() {
+        click()
+        selectField((selectedIndex + 1) % fields.count)
+    }
+
+    func selectField(_ index: Int) {
+        selectedIndex = index
+        input = Input(type: fields[index].type)
+        inputDisplay = ""
+    }
+
+    func toggleSolution() {
+        click()
+        guard selectedIndex >= 2 else {
+            selectedIndex = 2
+            input = Input(type: fields[selectedIndex].type)
+            inputDisplay = ""
+            return
+        }
+        resultLines = []
+        inputDisplay = ""
+        if fields[2].type == .azimuth {
+            fields[2] = CalculatorField(label: "φ₁", type: .latitude)
+            fields[3] = CalculatorField(label: "λ₁", type: .longitude)
         } else {
-            data0.text = "α\u{2081}"
-            data0entry.text = nil
-            switch currentDistanceFormat {
-            case .m:
-                data1.text = "[m]"
-            case .ft:
-                data1.text = "[ft]"
-            case .Nm:
-                data1.text = "[Nm]"
-            }
-            //data1.text = "σ\u{2080}\u{2081}"
-            data1entry.text = nil
-            entryParameters.arr[2].type = .azimuth
-            entryParameters.arr[2].value = .nan
-            entryParameters.arr[3].type = .distance
-            entryParameters.arr[3].value = .nan
+            fields[2] = CalculatorField(label: "α₁", type: .azimuth)
+            fields[3] = CalculatorField(label: currentDistanceFormat.label, type: .distance)
         }
-        entryParameters.idx = 1
-        entryType = entryParameters.next()
-        input = Input(type: entryType)
-
+        selectedIndex = 2
+        input = Input(type: fields[selectedIndex].type)
     }
-    
-    @IBAction func next(_ sender: UIButton) {
+
+    func cycleResultFormat() {
         click()
-        entryType = entryParameters.next()
-        input = Input(type: entryType)
-        label1.text = nil
-        label0.text = nil
-    }
-    
-    // initialy
-    var entryParameters: Entry = Entry(idx: -1, arr: [])
-    var entryType = EntryType.invalid
-    
-    // ref latitude
-    var input = Input(type: .invalid)
-    
-    override func viewDidLoad() {
-        super.viewDidLoad()
-        //bs.titleLabel?.text = "\u{232b}"
-        bs.setTitle("\u{21a4}", for: .normal)
-        solution.setTitle("\u{21a8}", for: .normal)
-        sel.setTitle("\u{21e5}", for: .normal)
-        enter.setTitle("\u{21b5}", for: .normal)
-        // reset defaults
-        label1.text = nil
-        label0.text = nil
-        ref0.text = "φ\u{2080}"
-        ref0.backgroundColor = nil //UIColor(white: 0.95, alpha: 1.0)
-        ref1.text = "λ\u{2080}"
-        data0.text = "α\u{2081}"
-        data0entry.text = nil
-        switch currentDistanceFormat {
-        case .m:
-            data1.text = "[m]"
-        case .ft:
-            data1.text = "[ft]"
-        case .Nm:
-            data1.text = "[Nm]"
-        }
-        ref1.backgroundColor = nil
-        data0.backgroundColor = nil //UIColor(white: 0.95, alpha: 1.0)
-        data1.backgroundColor = nil //UIColor(white: 0.95, alpha: 1.0)
-        
-        // initialy setup for direct solution
-        entryParameters = Entry(idx: -1, arr: [
-            (label: ref0, stringValue: refLatitude, value: .nan, type: .latitude),
-            (label: ref1, stringValue: refLongitude, value: .nan, type: .longitude),
-            (label: data0, stringValue: data0entry, value: .nan, type: .azimuth),
-            (label: data1, stringValue: data1entry, value: .nan, type: .distance)
-            ])
-        entryType = entryParameters.next()
-        input = Input(type: entryType) // first entry
-
-        // Do any additional setup after loading the view, typically from a nib.
-        let tap0 = UITapGestureRecognizer(target: self, action: #selector(changeLabel1Format))
-        let tap1 = UITapGestureRecognizer(target: self, action: #selector(changeLabel1Format))
-        //tap1.numberOfTapsRequired = 1
-        //tap1.numberOfTouchesRequired = 1
-        label0.addGestureRecognizer(tap0)
-        label0.isUserInteractionEnabled = true
-        label1.addGestureRecognizer(tap1)
-        label1.isUserInteractionEnabled = true
-        
-        let tap2 = UITapGestureRecognizer(target: self, action: #selector(changeData1Format))
-        //tap2.numberOfTapsRequired = 1
-        //tap2.numberOfTouchesRequired = 1
-        data1.addGestureRecognizer(tap2)
-        data1.isUserInteractionEnabled = true
-
-    }
-    
-    var currentDistanceFormat = DistanceFormat.m
-    var currentAngelFormat = AngleFormat.d
-    var currenResult = Result()
-    
-    @objc func changeLabel1Format() {
-        click()
-        switch currenResult.resultType {
+        switch currentResult.resultType {
         case .inverse:
             currentDistanceFormat.next()
-            label1.text = "σ\u{2080}\u{2081} \(currenResult.dist12.dist(distanceFormat: currentDistanceFormat))"
+            resultLines = [
+                "α₀₁ \(currentResult.azi12.deg(angleFormat: .d))",
+                "σ₀₁ \(currentResult.dist12.dist(distanceFormat: currentDistanceFormat))"
+            ]
         case .direct:
-            //print(currenResult)
-            currentAngelFormat.next()
-            label0.text = "φ\u{2081} \(currenResult.lat2.deg(angleFormat: currentAngelFormat))"
-            label1.text = "λ\u{2081} \(currenResult.lon2.deg(angleFormat: currentAngelFormat))"
-            break
+            currentAngleFormat.next()
+            resultLines = [
+                "φ₁ \(currentResult.lat2.deg(angleFormat: currentAngleFormat))",
+                "λ₁ \(currentResult.lon2.deg(angleFormat: currentAngleFormat))"
+            ]
         }
     }
-    @objc func changeData1Format() {
-        if data1.text == "λ\u{2081}" {
-            //print("lambda")
-        } else {
-            click()
-            //print("distance")
-            currentDistanceFormat.next()
+
+    func cycleDistanceFormat() {
+        guard fields[3].type == .distance else { return }
+        click()
+        currentDistanceFormat.next()
+        fields[3].label = currentDistanceFormat.label
+        resultLines = []
+    }
+
+    private func solve() {
+        let a = 6378137.0
+        let f = 1 / 298.257223563
+        var geodesic = geod_geodesic()
+        geod_init(&geodesic, a, f)
+        let values = fields.map(\.value)
+
+        if fields[2].type == .azimuth {
+            let distance: Double
             switch currentDistanceFormat {
-            case .m:
-                data1.text = "[m]"
-            case .ft:
-                data1.text = "[ft]"
-            case .Nm:
-                data1.text = "[Nm]"
+            case .m: distance = values[3]
+            case .ft: distance = values[3] / 3.28084
+            case .Nm: distance = values[3] / 0.000539957
             }
-            label1.text = nil
-            label0.text = nil
-            numbers(enter)
+            var lat2 = 0.0, lon2 = 0.0, azi2 = 0.0
+            geod_direct(&geodesic, values[0], values[1], values[2], distance, &lat2, &lon2, &azi2)
+            currentResult = CalculatorResult(lat1: values[0], lon1: values[1], lat2: lat2, lon2: lon2, dist12: distance, azi12: values[2], resultType: .direct)
+            resultLines = [
+                "φ₁ \(lat2.deg(angleFormat: currentAngleFormat))",
+                "λ₁ \(lon2.deg(angleFormat: currentAngleFormat))"
+            ]
+        } else {
+            var distance = 0.0, azi1 = 0.0, azi2 = 0.0
+            geod_inverse(&geodesic, values[0], values[1], values[2], values[3], &distance, &azi1, &azi2)
+            currentResult = CalculatorResult(lat1: values[0], lon1: values[1], lat2: values[2], lon2: values[3], dist12: distance, azi12: azi1, resultType: .inverse)
+            resultLines = [
+                "α₀₁ \(((azi1 + 360).truncatingRemainder(dividingBy: 360)).deg(angleFormat: .d))",
+                "σ₀₁ \(distance.dist(distanceFormat: currentDistanceFormat))"
+            ]
         }
     }
 
-    override func didReceiveMemoryWarning() {
-        super.didReceiveMemoryWarning()
-        // Dispose of any resources that can be recreated.
+    private func click() {
+        AudioServicesPlaySystemSound(1104)
+    }
+}
+
+struct CalculatorView: View {
+    @State private var model = CalculatorModel()
+
+    private let keypad = [
+        ["7", "8", "9", "⇥"],
+        ["4", "5", "6", "↨"],
+        ["1", "2", "3", "↤"],
+        ["0", ".", "±", "↵"]
+    ]
+
+    var body: some View {
+        GeometryReader { geometry in
+            VStack(spacing: 2) {
+                entryPanel
+                    .frame(height: geometry.size.height * 0.205)
+                    .padding(.horizontal, 10)
+                    .padding(.top, 8)
+
+                resultPanel
+                    .frame(height: geometry.size.height * 0.205)
+
+                ForEach(Array(keypad.enumerated()), id: \.offset) { rowIndex, row in
+                    HStack(spacing: 2) {
+                        ForEach(row, id: \.self) { key in
+                            keypadButton(key)
+                        }
+                    }
+                    .frame(maxHeight: .infinity)
+                }
+            }
+            .padding(.bottom, 2)
+            .background(Color(uiColor: .systemGroupedBackground))
+            .foregroundStyle(.primary)
+        }
     }
 
+    private var entryPanel: some View {
+        VStack(spacing: 0) {
+            HStack(spacing: 0) {
+                fieldCell(0)
+                fieldCell(1)
+            }
+            HStack(spacing: 0) {
+                fieldCell(2)
+                fieldCell(3)
+            }
+        }
+        .background(Color(uiColor: .secondarySystemGroupedBackground))
+    }
 
+    private func fieldCell(_ index: Int) -> some View {
+        let field = model.fields[index]
+        return HStack(spacing: 0) {
+            Text(field.label)
+                .frame(minWidth: 34, alignment: .center)
+                .background(index == model.selectedIndex ? Color.orange : Color.clear)
+                .onTapGesture {
+                    if index == 3 { model.cycleDistanceFormat() }
+                }
+            Text(index == model.selectedIndex ? (model.activeEntry.isEmpty ? field.text : model.activeEntry) : field.text)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .lineLimit(1)
+                .minimumScaleFactor(0.5)
+        }
+        .font(.body)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
+        .background(Color.clear)
+        .contentShape(Rectangle())
+        .onTapGesture {
+            model.selectField(index)
+        }
+    }
+
+    private var resultPanel: some View {
+        VStack(spacing: 0) {
+            ForEach(0..<2, id: \.self) { index in
+                Text(model.resultLines.indices.contains(index) ? model.resultLines[index] : "")
+                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
+                    .padding(.horizontal, 12)
+                    .contentShape(Rectangle())
+                    .onTapGesture { model.cycleResultFormat() }
+            }
+        }
+        .font(.body)
+        .background(Color(uiColor: .secondarySystemGroupedBackground))
+    }
+
+    private func keypadButton(_ key: String) -> some View {
+        Button {
+            switch key {
+            case "⇥": model.selectNext()
+            case "↨": model.toggleSolution()
+            default: model.tap(key)
+            }
+        } label: {
+            Text(key)
+                .font(.system(size: key == "." ? 18 : 25))
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .background(["⇥", "↨", "↤", "↵"].contains(key) ? Color.orange : Color(uiColor: .secondarySystemGroupedBackground))
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(accessibilityLabel(for: key))
+    }
+
+    private func accessibilityLabel(for key: String) -> String {
+        switch key {
+        case "⇥": "Select next field"
+        case "↨": "Switch direct or inverse solution"
+        case "↤": "Backspace"
+        case "↵": "Enter"
+        default: key
+        }
+    }
 }
