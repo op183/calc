@@ -1,0 +1,83 @@
+App Name (14 / 30 characters)
+Geo Calculator
+
+Subtitle (29 / 30 characters)
+Direct & Inverse on Ellipsoid
+
+Promotional Text (144 / 170 characters)
+Compute direct and inverse geodesic problems on WGS 84 offline using GeographicLib by Charles Karney, with decimal and DMS entry for P₀, P₁, α₀₁, α₀₂, and s.
+
+Keywords (97 / 100 characters)
+geodesy,geodetic,ellipsoid,azimuth,geographiclib,karney,surveying,coordinates,wgs84,dms,aviation,nautical
+
+Description
+Geo Calculator computes direct and inverse geodesic problems on the WGS 84 ellipsoid directly on your device. Powered by GeographicLib C version 1.48 by Charles Karney, it is built for surveyors, geodesists, navigators, GIS specialists, and students who want fast, private calculations with clear P₀ / P₁ and α₀₁ / α₀₂ notation.
+
+DIRECT GEODETIC PROBLEM ON WGS 84
+• Enter starting point P₀(φ₀, λ₀), azimuth α₀₁, and distance s
+• Compute destination coordinates P₁(φ₁, λ₁) and azimuth α₀₂
+
+INVERSE GEODETIC PROBLEM ON WGS 84
+• Enter both points P₀(φ₀, λ₀) and P₁(φ₁, λ₁)
+• Compute geodesic distance s along with azimuths α₀₁ and α₀₂
+
+FAST KEYPAD & UNIT WORKFLOW
+• Decimal and DMS entry: tap . once for decimal degrees (40.5) or twice between parts for degrees, minutes, and seconds (40..30..15 for 40° 30′ 15″)
+• Quick sign toggle (±) and backspace (↤) right on the keypad
+• Tap ↨ to switch between direct and inverse modes—or reverse points automatically after a direct result so the calculated endpoint becomes the new start
+• Tap the distance unit label to cycle between meters (m), feet (ft), and nautical miles (Nm), and tap any result to cycle its display format
+
+PRIVATE & OFFLINE
+• All calculations run locally on your device
+• No personal data is collected or transmitted, and entered values are not saved
+
+Support: geocalculator@icloud.com
+
+App Review Notes
+Geo Calculator computes direct and inverse geodesic problems on the WGS 84 ellipsoid locally on the device using GeographicLib C 1.48. No account, login, or network connection is required.
+
+Quick test guide:
+1. Select an input field, type a value on the custom keypad, and press ↵ Return to accept it and advance to the next field. (⇥ Tab moves to the next field without accepting an in-progress entry.)
+2. After accepting the final field, selection wraps to the first field. Press ↵ Return once more to run the calculation.
+3. Angle input supports decimal degrees with a single dot (e.g., 40.5) and DMS with double dots between parts (e.g., 40..30..15 for 40° 30′ 15″). Distance accepts a single decimal point. Use ± to toggle sign and ↤ to delete the last character.
+4. Tap ↨ to switch between Direct mode (start lat/lon, azimuth, distance) and Inverse mode (start lat/lon, destination lat/lon). Tapping ↨ right after a Direct result switches to Inverse mode with the calculated endpoint set as the new start point.
+5. Tap the distance unit label to cycle between m, ft, and Nm, and tap any result value to cycle its display format.
+
+Full keypad guide: https://op183.github.io/calc/help.html
+Support contact: geocalculator@icloud.com
+
+
+
+Pre offline geodetickú kalkulačku bez účtov, reklám a sieťovej komunikácie nastavíš všetky zostávajúce povinné polia za pár minút podľa prehľadu nižšie.
+
+1. Age Rating (App Information → Age Ratings)
+
+Apple má v dotazníku okrem obsahu aj otázky na In-App Controls, Capabilities (vrátane sociálnych sietí) a nové povinné položky Shared Location a Dating and Relationships (podrobnosti v Apple Developer – Age rating content descriptors).
+• Všetky obsahové kategórie (násilie, sexualita, zrelé témy, hazard, medicína/wellness): nastav None.
+• In-App Controls & Capabilities (rodičovská kontrola, neobmedzený webový prehliadač, sociálne siete / feed s obsahom používateľov, správy, reklamy): nastav No.
+• Shared Location: nastav No — aplikácia len lokálne počíta súradnice a nezdieľa reálnu polohu používateľa s inými osobami ani skupinami.
+• Dating and Relationships: nastav No.
+• Výsledné hodnotenie bude 4+ (bez nutnosti zapínať Made for Kids, keďže nejde o detskú aplikáciu).
+
+2. App Privacy (App Privacy)
+
+• Privacy Policy URL: vlož priamy odkaz na svoju stránku so zásadami ochrany súkromia (z hlavnej stránky podpory na GitHub Pages).
+• Data Collection: zvoľ No, we do not collect data from this app a klikni na Publish vpravo hore (zodpovedá tomu, že výpočty bežia lokálne a žiadne osobné údaje sa nezbierajú ani neodosielajú).
+
+3. Export Compliance (pri builde / App Information)
+
+• V aktuálnom builde v App Store Connect (ak sa pri ňom zobrazí Missing Compliance) odpovedz No (aplikácia ani knižnica GeographicLib nepoužívajú vlastné ani neštandardné šifrovanie). Existujúci archív kvôli tomu nemusíš znova vytvárať.
+• Do budúcich verzií si môžeš do Info.plist pridať kľúč ITSAppUsesNonExemptEncryption (App Uses Non-Exempt Encryption) s hodnotou NO (<false/>), aby sa táto otázka pri ďalších nahrávaniach už nezobrazovala:xml
+<key>ITSAppUsesNonExemptEncryption</key>
+<false/>
+Use code with caution.
+
+4. Ostatné povinné položky pred kliknutím na Add for Review
+
+• Category: Primary Utilities (alebo Navigation), Secondary voliteľne Education.
+• Support URL: https://github.io (Marketing URL je voliteľné).
+• Copyright: napr. 2027 Ivo Vacek.
+• Sign-In Required (sekcia App Review Information): odškrtni (No), vyplň len svoje kontaktné meno, telefón a e-mail (geocalculator@icloud.com) a vlož pripravené App Review Notes.
+• Pricing and Availability: nastav cenu (napr. Free) a krajiny/regióny distribúcie.
+• Version Release: vyber Automatically release this version (alebo Manually release this version, ak chceš po schválení spustiť vydanie sám).
+Ak sa ti pri niektorom poli v App Store Connect zobrazí varovanie alebo nejasná položka, napíš jej presný názov a hneď ti poviem, čo v nej vybrať.

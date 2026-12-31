@@ -11,7 +11,6 @@
 		E644107C1F8771D200B91D36 /* geodesic.c in Sources */ = {isa = PBXBuildFile; fileRef = E64410741F8771D100B91D36 /* geodesic.c */; };
 		E644107D1F8771D200B91D36 /* CMakeLists.txt in Resources */ = {isa = PBXBuildFile; fileRef = E64410751F8771D100B91D36 /* CMakeLists.txt */; };
 		E676251E1F37940E0043380C /* Input.swift in Sources */ = {isa = PBXBuildFile; fileRef = E676251D1F37940E0043380C /* Input.swift */; };
-		E67D7AF21F34B32E000664EC /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = E67D7AF11F34B32E000664EC /* AppDelegate.swift */; };
 		E67D7AF41F34B32E000664EC /* ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = E67D7AF31F34B32E000664EC /* ViewController.swift */; };
 		E67D7AF91F34B32E000664EC /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = E67D7AF81F34B32E000664EC /* Assets.xcassets */; };
 		E68045CA30DC7C04006D1E7F /* CalcApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = E68045C930DC7C04006D1E7F /* CalcApp.swift */; };
@@ -29,7 +28,6 @@
 		E644107A1F8771D200B91D36 /* geodesic.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = geodesic.h; sourceTree = "<group>"; };
 		E676251D1F37940E0043380C /* Input.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Input.swift; sourceTree = "<group>"; };
 		E67D7AEE1F34B32E000664EC /* calc.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = calc.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		E67D7AF11F34B32E000664EC /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		E67D7AF31F34B32E000664EC /* ViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewController.swift; sourceTree = "<group>"; };
 		E67D7AF81F34B32E000664EC /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		E67D7AFD1F34B32E000664EC /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
@@ -84,7 +82,6 @@
 		E67D7AF01F34B32E000664EC /* calc */ = {
 			isa = PBXGroup;
 			children = (
-				E67D7AF11F34B32E000664EC /* AppDelegate.swift */,
 				E67D7AF31F34B32E000664EC /* ViewController.swift */,
 				E67D7AF81F34B32E000664EC /* Assets.xcassets */,
 				E67D7AFD1F34B32E000664EC /* Info.plist */,
@@ -171,7 +168,6 @@
 				E68045CA30DC7C04006D1E7F /* CalcApp.swift in Sources */,
 				E67D7AF41F34B32E000664EC /* ViewController.swift in Sources */,
 				E644107C1F8771D200B91D36 /* geodesic.c in Sources */,
-				E67D7AF21F34B32E000664EC /* AppDelegate.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -304,12 +300,13 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;
 				INFOPLIST_FILE = calc/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Geo Calculator";
 				IPHONEOS_DEPLOYMENT_TARGET = 17.6;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.ivo.calc;
+				PRODUCT_BUNDLE_IDENTIFIER = com.ivo.geocalc;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_OBJC_BRIDGING_HEADER = "geolib/calc-Bridging-Header.h";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
@@ -324,12 +321,13 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;
 				INFOPLIST_FILE = calc/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Geo Calculator";
 				IPHONEOS_DEPLOYMENT_TARGET = 17.6;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.ivo.calc;
+				PRODUCT_BUNDLE_IDENTIFIER = com.ivo.geocalc;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_OBJC_BRIDGING_HEADER = "geolib/calc-Bridging-Header.h";
 				SWIFT_VERSION = 5.0;

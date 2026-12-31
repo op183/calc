@@ -40,6 +40,9 @@ enum ResultType {
 
 extension Double {
     func deg(angleFormat: AngleFormat) -> String {
+        guard self.isFinite else {
+            return "\(self)"
+        }
         let sign = self < 0 ? "-" : "+"
         switch angleFormat {
         case .d:
@@ -70,10 +73,13 @@ extension Double {
     }
 
     func dist(distanceFormat: DistanceFormat) -> String {
+        guard self.isFinite else {
+            return "\(self)"
+        }
         switch distanceFormat {
-        case .m: "\(calc.round(self, toNearest: 0.0001)) m"
-        case .ft: "\(calc.round(self * 3.28084, toNearest: 0.001)) ft"
-        case .Nm: "\(calc.round(self * 0.000539957, toNearest: 0.000001)) Nm"
+        case .m: return "\(calc.round(self, toNearest: 0.0001)) m"
+        case .ft: return "\(calc.round(self * 3.28084, toNearest: 0.001)) ft"
+        case .Nm: return "\(calc.round(self * 0.000539957, toNearest: 0.000001)) Nm"
         }
     }
 }
@@ -85,6 +91,7 @@ struct CalculatorResult {
     var lon2 = 0.0
     var dist12 = 0.0
     var azi12 = 0.0
+    var azi22 = 0.0
     var resultType = ResultType.direct
 }
 
@@ -204,14 +211,16 @@ final class CalculatorModel {
         case .inverse:
             currentDistanceFormat.next()
             resultLines = [
-                "α₀₁ \(currentResult.azi12.deg(angleFormat: .d))",
-                "σ₀₁ \(currentResult.dist12.dist(distanceFormat: currentDistanceFormat))"
+                "α₀₁ \(((currentResult.azi12 + 360).truncatingRemainder(dividingBy: 360)).deg(angleFormat: .d))",
+                "σ₀₁ \(currentResult.dist12.dist(distanceFormat: currentDistanceFormat))",
+                "α₀₂ \(((currentResult.azi22 + 360).truncatingRemainder(dividingBy: 360)).deg(angleFormat: .d))",
             ]
         case .direct:
             currentAngleFormat.next()
             resultLines = [
                 "φ₁ \(currentResult.lat2.deg(angleFormat: currentAngleFormat))",
-                "λ₁ \(currentResult.lon2.deg(angleFormat: currentAngleFormat))"
+                "λ₁ \(currentResult.lon2.deg(angleFormat: currentAngleFormat))",
+                "α₀₂ \(((currentResult.azi22 + 360).truncatingRemainder(dividingBy: 360)).deg(angleFormat: .d))",
             ]
         }
     }
@@ -240,18 +249,20 @@ final class CalculatorModel {
             }
             var lat2 = 0.0, lon2 = 0.0, azi2 = 0.0
             geod_direct(&geodesic, values[0], values[1], values[2], distance, &lat2, &lon2, &azi2)
-            currentResult = CalculatorResult(lat1: values[0], lon1: values[1], lat2: lat2, lon2: lon2, dist12: distance, azi12: values[2], resultType: .direct)
+            currentResult = CalculatorResult(lat1: values[0], lon1: values[1], lat2: lat2, lon2: lon2, dist12: distance, azi12: values[2], azi22: azi2, resultType: .direct)
             resultLines = [
                 "φ₁ \(lat2.deg(angleFormat: currentAngleFormat))",
-                "λ₁ \(lon2.deg(angleFormat: currentAngleFormat))"
+                "λ₁ \(lon2.deg(angleFormat: currentAngleFormat))",
+                "α₀₂ \(((azi2 + 360).truncatingRemainder(dividingBy: 360)).deg(angleFormat: .d))",
             ]
         } else {
             var distance = 0.0, azi1 = 0.0, azi2 = 0.0
             geod_inverse(&geodesic, values[0], values[1], values[2], values[3], &distance, &azi1, &azi2)
-            currentResult = CalculatorResult(lat1: values[0], lon1: values[1], lat2: values[2], lon2: values[3], dist12: distance, azi12: azi1, resultType: .inverse)
+            currentResult = CalculatorResult(lat1: values[0], lon1: values[1], lat2: values[2], lon2: values[3], dist12: distance, azi12: azi1, azi22: azi2, resultType: .inverse)
             resultLines = [
                 "α₀₁ \(((azi1 + 360).truncatingRemainder(dividingBy: 360)).deg(angleFormat: .d))",
-                "σ₀₁ \(distance.dist(distanceFormat: currentDistanceFormat))"
+                "σ₀₁ \(distance.dist(distanceFormat: currentDistanceFormat))",
+                "α₀₂ \(((azi2 + 360).truncatingRemainder(dividingBy: 360)).deg(angleFormat: .d))",
             ]
         }
     }
@@ -336,7 +347,7 @@ struct CalculatorView: View {
 
     private var resultPanel: some View {
         VStack(spacing: 0) {
-            ForEach(0..<2, id: \.self) { index in
+            ForEach(0..<model.resultLines.count, id: \.self) { index in
                 Text(model.resultLines.indices.contains(index) ? model.resultLines[index] : "")
                     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
                     .padding(.horizontal, 12)
